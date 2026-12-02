@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LearnCoding</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <style>
+    body { background: #f4f7fb; }
+    .lesson { display: none; }
+  </style>
+</head>
+<body>
+
+<nav class="w3-bar w3-dark-grey">
+  <span class="w3-bar-item"><b>LearnCoding</b></span>
+  <button class="w3-bar-item w3-button w3-right" onclick="showLesson('quiz')">Quiz</button>
+  <button class="w3-bar-item w3-button w3-right" onclick="showLesson('editor')">Editor</button>
+  <button class="w3-bar-item w3-button w3-right" onclick="showLesson('html')">HTML</button>
+</nav>
+
+<div class="w3-container w3-padding-32">
+
+  <section id="html" class="lesson" style="display:block">
+    <h1>HTML Tutorial</h1>
+    <p>HTML creates the structure of a web page.</p>
+
+    <div class="w3-panel w3-light-grey">
+      <pre>&lt;h1&gt;Hello, World!&lt;/h1&gt;</pre>
+    </div>
+
+    <button class="w3-button w3-green"
+      onclick="document.getElementById('htmlOutput').innerHTML='<h1>Hello, World!</h1>'">
+      Run
+    </button>
+
+    <div id="htmlOutput" class="w3-panel w3-white w3-border" style="min-height:60px"></div>
+  </section>
+
+  <section id="editor" class="lesson">
+    <h1>Try Your Own Code</h1>
+    <textarea id="code" class="w3-input w3-border"
+      style="height:160px">&lt;h1&gt;My Page&lt;/h1&gt;
+&lt;p&gt;This is my website.&lt;/p&gt;</textarea>
+    <br>
+    <button class="w3-button w3-green" onclick="runCode()">Run Code</button>
+
+    <div id="output" class="w3-panel w3-white w3-border"
+      style="height:180px; overflow:auto"></div>
+  </section>
+
+  <section id="quiz" class="lesson">
+    <h1>HTML Quiz</h1>
+    <p>What does HTML stand for?</p>
+    <button class="w3-button w3-light-grey" onclick="answer(false)">Home Tool Markup Language</button>
+    <button class="w3-button w3-light-grey" onclick="answer(true)">HyperText Markup Language</button>
+    <p id="quizResult"></p>
+  </section>
+
+</div>
+
+<script>
+  function showLesson(id) {
+    document.querySelectorAll(".lesson").forEach(function(section) {
+      section.style.display = "none";
+    });
+
+    document.getElementById(id).style.display = "block";
+  }
+
+  function runCode() {
+    document.getElementById("output").innerHTML =
+      document.getElementById("code").value;
+  }
+
+  function answer(correct) {
+    document.getElementById("quizResult").innerHTML =
+      correct ? "Correct!" : "Incorrect. Try again.";
+  }
+</script>
+
+</body>
+</html>
